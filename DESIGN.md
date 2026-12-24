@@ -1,7 +1,7 @@
 # Design
 
 The common law: how every app looks, behaves and speaks, on every device.
-Version 4, 24 December 2026.
+Version 5, 25 December 2026.
 
 - **This document decides.** Where an app differs from it, the app is wrong.
 - **Each kind of device has a chapter of its own:** [DESKTOP](DESKTOP.md),
@@ -75,6 +75,9 @@ that way, as chalk at 8 %: the solid colour would be a dark bar there.
 | over a picture or wallpaper | white | smaller or italic, **never** grey |
 | on yellow, red or bright | board | |
 
+- **One colour of text in one app.** An app that lies over a picture, such as a
+  bar or a launcher, has white text in its panels and labels as well, though
+  those are solid.
 - **Headings have the full colour of the text.** Never dim.
 - **Dim text only for what nobody has to read:** line numbers, comments, a
   command that can't be used now, the tabs that aren't open. Its contrast is
@@ -292,7 +295,7 @@ after 350 ms, and at once when the pointer goes on to the next thing.
 
 | Control | Looks like |
 |---|---|
-| switch | a square frame of 34 × 18 at the right end of its row, in it a square knob of 12, 3 from the edge. On: the knob right, all in bright. Off: the knob left, all dim |
+| switch | a square frame of 34 × 18 at the right end of its row, in it a square knob of 12, 3 from the edge. On: the knob right, all in the text's colour. Off: the knob left, all dim |
 | slider | a line 3 thick, rule for the empty part, the text's colour for the full one, a round knob of 14 in the text's colour. In a row of 38, its value above it at the right |
 | one of several | a row for each; a dot of 8 at the right of the one chosen |
 | progress | a line 1 thick in rule, over it one of 2 in the text's colour; the numbers at the right in small |
@@ -556,6 +559,11 @@ date. Each chapter has one of its own as well.
 ## Versions
 
 For this document and its chapters together.
+
+### 5 — 25 December 2026
+
+An app that lies over a picture has white text in its solid panels too (2.2),
+and a switch that is on has the colour of the text, white or bright.
 
 ### 4 — 24 December 2026
 
