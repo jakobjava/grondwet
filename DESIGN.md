@@ -1,17 +1,26 @@
 # Design
 
-The constitution for every app on this desktop: how it looks, how it
-behaves, how it speaks. Version 1, 24 December 2026.
+The common law: how every app looks, behaves and speaks, on every device.
+Version 2, 24 December 2026.
 
 - **This document decides.** Where an app differs from it, the app is wrong.
-- **It is complete.** Every value an app needs is in here.
+- **Each kind of device has a chapter of its own:** [DESKTOP](DESKTOP.md),
+  [TERMINAL](TERMINAL.md), [ANDROID](ANDROID.md). An app follows this document
+  and the chapter of every device it runs on. Together they are complete:
+  every value an app needs is in them.
+- **A chapter adds to this document.** Where it replaces something here it
+  names the article. Where it says nothing, this document holds.
 - **Must** and **never** have no exceptions. Everything else may be departed
   from for a reason, written down in the app's own documentation.
+- **Articles are cited by their number:** 6.3 is here, D4 in DESKTOP, T1 in
+  TERMINAL, A5 in ANDROID, B2 in BUILDING. A number never comes to mean
+  something else.
 - **To change the design, change it here first,** then in the apps, and note
   it under [Versions](#versions).
 
 Sizes are logical pixels: what they are at scale 1, before the screen's
-scaling. Sizes in em count from the size of the text they belong to.
+scaling (dp on Android). Sizes in em count from the size of the text they
+belong to.
 
 ## 1. Principles
 
@@ -25,7 +34,8 @@ scaling. Sizes in em count from the size of the text they belong to.
 5. **Nothing moves.** Never an animation. Things appear and disappear at
    once.
 6. **No lag.** The answer to a key is in the next frame.
-7. **The keyboard first, with vim's keys.** The mouse can do everything too.
+7. **The quickest way in comes first.** At a computer the keyboard, with vim's
+   keys; on a phone one thumb. The mouse can do everything too.
 8. **Icons to find things by,** never as decoration.
 9. **Short first, everything on request.** Show what matters; the rest is
    one key away.
@@ -42,9 +52,9 @@ These and no others.
 | board | `#262827` | the background of everything | |
 | raised | `#333533` | the selected row, fields, buttons | |
 | rule | `#535551` | hairlines, the empty part of a slider | 2.0 |
-| dim | `#8a8a84` | off, frames, dot leaders, secondary text in a window | 4.3 |
-| chalk | `#c8c6be` | quieter text in a window | 8.7 |
-| bright | `#e6e4dc` | text in a window | 11.7 |
+| dim | `#8a8a84` | off, frames, dot leaders, secondary text on the board | 4.3 |
+| chalk | `#c8c6be` | quieter text on the board | 8.7 |
+| bright | `#e6e4dc` | text on the board | 11.7 |
 | white | `#ffffff` | text over a picture | 14.8 |
 | red | `#c9705f` | error, urgent, failed, removed | 4.2 |
 | yellow | `#d4b86a` | needs a look: warnings, modes, search matches; a switch that is on | 7.7 |
@@ -61,14 +71,14 @@ that way, as chalk at 8 %: the solid colour would be a dark bar there.
 
 | Where | Main text | Less important |
 |---|---|---|
-| in a window, on the board | bright | chalk, smaller or italic |
+| on the board | bright | chalk, smaller or italic |
 | over a picture or wallpaper | white | smaller or italic, **never** grey |
 | on yellow, red or bright | board | |
 
 - **Headings have the full colour of the text.** Never dim.
 - **Dim text only for what nobody has to read:** line numbers, comments, a
-  command that can't be used now, the tabs that aren't open. Windows are
-  see-through, so its contrast in use is lower than in the table.
+  command that can't be used now, the tabs that aren't open. Its contrast is
+  the lowest a text may have.
 - Never a colour just to tell things apart. Use a word, an icon or a place.
 - A colour never carries the meaning alone: the icon, the word or the shape
   says it too.
@@ -111,25 +121,7 @@ The one place where colour sorts by kind.
 
 In a diff: added green, changed yellow, removed red.
 
-### 2.5 The terminal's colours
-
-A program in the terminal uses these by number, never by hex value.
-
-| | Normal | Hex | Bright | Hex |
-|---|---|---|---|---|
-| 0 / 8 | raised | `#333533` | dim | `#8a8a84` |
-| 1 / 9 | red | `#c9705f` | light red | `#dc8d7d` |
-| 2 / 10 | green | `#8fae7e` | light green | `#a8c497` |
-| 3 / 11 | yellow | `#d4b86a` | light yellow | `#e3cc8a` |
-| 4 / 12 | blue | `#7f9fb8` | light blue | `#9bb6cc` |
-| 5 / 13 | pink | `#b08aa8` | light pink | `#c5a3bd` |
-| 6 / 14 | teal | `#7fa8a2` | light teal | `#9bbfb9` |
-| 7 / 15 | chalk | `#c8c6be` | bright | `#e6e4dc` |
-
-Default background board, default text bright. The light shades exist only
-here.
-
-### 2.6 Paper
+### 2.5 Paper
 
 A document stays as it is printed: dark on white, also in a dark app. The
 frame round it is the board. What the app draws on the paper uses:
@@ -177,8 +169,9 @@ plots) are theirs.
 | code | 13.5 | 21 | Mono, lining figures | code inside an interface |
 
 Body and small do nearly everything. Before adding a size, try italics,
-semibold or small capitals. For programs that count in points: 18 is
-13.5 pt, 15 is 11.25 pt (1 pt is 1⅓). The terminal is Mono at 13 pt.
+semibold or small capitals.
+For programs that count in points: 18 is 13.5 pt, 15 is 11.25 pt (1 pt is
+1⅓).
 
 ### 3.3 How to use them
 
@@ -201,9 +194,7 @@ semibold or small capitals. For programs that count in points: 18 is
 
 | What | Size |
 |---|---|
-| margins of a page that fills the screen | 72 left and right, 56 above, 48 below |
-| margins of anything smaller | at least 16 |
-| two columns | the left one gets 54 % of the width; 72 between them |
+| margins | at least 16 |
 | between the parts of a page | 34 |
 | between groups in a list | 12 |
 | hairline | 0.8 to 1 wide, in rule |
@@ -218,22 +209,14 @@ semibold or small capitals. For programs that count in points: 18 is
 
 ## 5. Surfaces
 
-| How solid | What |
-|---|---|
-| 70 % | the board's colour over the wallpaper, under everything |
-| 80 % | windows that aren't focused |
-| 85 % | the focused window, the desktop's bar |
-| 100 % | a fullscreen window; labels, panels, menus, notifications |
-
-- **An app paints its background solid.** The desktop makes windows
-  see-through; an app that does so as well gets it twice.
-- A desktop part that draws itself see-through does so with its background
-  only. Its text is always solid.
+- **An app paints its background solid,** in board.
+- What floats (panels, menus, labels) is solid board in a frame of 1 in dim.
 - Never blur what is behind, and never darken the screen behind a dialog.
-- **An app never draws a title bar, window buttons or a border** round its
-  window.
+- **Paper is the only light surface** (2.5).
 
 ## 6. Parts
+
+The sizes are for a pointer and a keyboard. A chapter may replace them.
 
 ### 6.1 Heading
 
@@ -322,9 +305,8 @@ setting.
 
 ### 6.8 Bar
 
-Along the foot of the window or screen, the whole width, 34 high, under a
-hairline. No boxes round what is in it. It reaches into both corners, where a
-pointer lands by itself.
+Along the foot, the whole width, 34 high, under a
+hairline. No boxes round what is in it.
 
 - Left: where you are. Middle: the one thing you look at most. Right: states.
 - 22 between two things, 7 between an icon and its number.
@@ -349,11 +331,10 @@ right of its name where there is no icon. It goes once it has been looked at.
 
 ## 7. Icons
 
-- **The theme is Papirus-Dark.** Take an icon by its name from the icon theme
-  of the system. Folders are blue.
+- An app takes its icons from **one** set, the one its chapter names (D5, A8).
 - **In colour** for things in a list: apps, files, actions.
-- **In one colour** for states in a bar or panel: the theme's panel icons,
-  drawn in the text's colour, dim, yellow or red.
+- **In one colour** for states in a bar or panel: the text's colour, dim,
+  yellow or red.
 - **Beside a name** in a list. **Instead of a word** only in a bar, and then
   with a label.
 - Never on a heading or an ordinary button, and never an emoji.
@@ -365,21 +346,6 @@ right of its name where there is no icon. It goes once it has been looked at.
 | 22 | in a row |
 | 42 | beside two lines of text |
 | 48 | in a notification |
-
-| For | Name |
-|---|---|
-| any app, any file, a folder | `application-x-executable`, `text-x-generic`, `folder` |
-| PDF, Markdown, LaTeX | `application-pdf`, `text-markdown`, `text-x-tex` |
-| document, spreadsheet, slides | `x-office-document`, `x-office-spreadsheet`, `x-office-presentation` |
-| picture, sound, film, archive | `image-x-generic`, `audio-x-generic`, `video-x-generic`, `package-x-generic` |
-| notifications | `notification-inactive` |
-| volume | `audio-volume-muted`, `-low`, `-medium` (from 34 %), `-high` (from 67 %) |
-| Wi-Fi | `network-wireless-0` to `-100` in steps of 20, `-disconnected`, `-off` |
-| Bluetooth | `network-bluetooth`, `-activated`, `-inactive` |
-| battery | `battery-000` to `-100` in steps of 10, with `-charging` behind it |
-| playing, paused | `media-playback-playing`, `media-playback-paused` |
-| lock, sleep, log out | `system-lock-screen`, `system-suspend`, `system-log-out` |
-| restart, shut down | `system-reboot`, `system-shutdown` |
 
 ## 8. Words
 
@@ -427,7 +393,8 @@ right of its name where there is no icon. It goes once it has been looked at.
 
 ### 9.1 Keys
 
-Normal and insert mode, as in vim. A key means the same in every app.
+Wherever there is a keyboard: normal and insert mode, as in vim. A key means
+the same in every app.
 
 | Key | Does |
 |---|---|
@@ -461,49 +428,23 @@ While typing:
 - Everything can be done from the keyboard, and everything shown can be
   clicked. Things to click are at least 27 high.
 
-### 9.2 Notifications
+### 9.2 Notifications and attention
 
-Only for what the user can't see already. The title says what happened, the
-body the detail, always with an icon.
+- Only for what the user can't see already.
+- The title says what happened, the body the detail.
+- An app that is done or asks something says so once. It never takes the
+  focus.
 
-| Kind | Sent as | Shown |
-|---|---|---|
-| normal | normal urgency | 5 s, dim frame |
-| a level that was changed | category `osd`, with the hint `value` | 1.5 s, with a bar |
-| needs a look | category `warning` | 5 s, yellow frame |
-| urgent | critical urgency | until dismissed, red frame |
+## 10. In code
 
-### 9.3 Attention
-
-An app that is done or asks something says so once: a program in the terminal
-rings the bell, a window asks to be activated. The desktop puts the dot on
-its icon. An app never takes the focus.
-
-## 10. Fitting in
-
-- **The screen** is 1536 × 960 (1920 × 1200 at scale 1.25). Draw at the real
-  scale, or it is blurred. An app must work in half of it, 768 wide.
-- **App id:** one, the same as the name of the app's desktop entry, or its
-  icon isn't found.
-- **Window title:** what is open first, then the app: *verslag.tex – Neovim*.
-- **Desktop entry:** `Name` is one word if it can be, `Comment` says in a few
-  words what it does, `Icon` is the app's own or one from the theme.
-
-### 10.1 In the terminal
-
-The 16 colours by number, the default background and text. Selected row:
-background 0, text 15. Frames in 8, of single square lines. One status line,
-on background 0. No symbols that need a patched font. Section 6 applies as
-far as a grid allows: headings in letterspaced capitals, leaders of dots.
-
-### 10.2 With a toolkit
+### 10.1 With a toolkit
 
 Give the toolkit's own roles these colours, so nothing falls back to its
 defaults:
 
 | Role | Colour |
 |---|---|
-| window, view, header, sidebar, menu, dialog, tooltip | board |
+| background, view, header, sidebar, menu, dialog, tooltip | board |
 | text on them | bright |
 | card, field, button, hover, selected row | raised |
 | border between areas | rule |
@@ -513,9 +454,9 @@ defaults:
 | link | teal |
 
 Turn off: ripples, elevation, shadows, rounded corners, transitions, hover
-fades, tinted surfaces, glowing focus rings, its own title bar.
+fades, tinted surfaces, glowing focus rings.
 
-### 10.3 Tokens
+### 10.2 Tokens
 
 An app keeps its colours, sizes and type in **one** file, under these names,
 and nowhere else. In CSS; the same in any other language:
@@ -581,7 +522,7 @@ and nowhere else. In CSS; the same in any other language:
 ## 11. Checklist
 
 For a new app before its first release, and for an old one to bring it up to
-date.
+date. Each chapter has one of its own as well.
 
 **Colour**
 - [ ] No colour outside the token file, and none in it that isn't in 2.
@@ -598,20 +539,23 @@ date.
 **Surfaces and parts**
 - [ ] No rounded corner, shadow, blur, gradient or animation, also in the
       toolkit's own menus, dialogs and tooltips.
-- [ ] The background is solid. No title bar.
+- [ ] The background is solid.
 - [ ] The selection is a raised band, and nothing else.
-- [ ] Icons from the theme beside things in lists.
+- [ ] Icons from one set, beside things in lists.
 
 **Behaviour and words**
-- [ ] Everything works from the keyboard, with the keys of 9.1. `?` shows
-      them, and Escape goes back one step.
+- [ ] With a keyboard everything works from it, with the keys of 9.1.
 - [ ] A key shows in the next frame. Idle means no work at all.
 - [ ] Every text follows 8.
 
-**On the screen**
-- [ ] Sharp at scale 1.25, right at 768 wide, readable while not focused.
-
 ## Versions
+
+For this document and its chapters together.
+
+### 2 — 24 December 2026
+
+Split into the common law and a chapter for each kind of device. New: a
+chapter for Android, and how apps are built ([BUILDING](BUILDING.md)).
 
 ### 1 — 24 December 2026
 
@@ -623,8 +567,8 @@ that came before:
 | board, and ink on paper | `#1d1f1e` | `#262827` |
 | raised | `#2a2d2b` | `#333533` |
 | rule | `#4a4c48` | `#535551` |
-| main text | chalk | bright in a window, white over a picture |
-| less important text | dim | smaller or italic; chalk in a window |
+| main text | chalk | bright on the board, white over a picture |
+| less important text | dim | smaller or italic; chalk on the board |
 | headings | dim | the full colour of the text |
 | icons | none, only words | Papirus-Dark beside things in lists, and in bars |
 | windows | with title bars, the focused one solid | without, 85 % and 80 % solid |
