@@ -52,9 +52,10 @@ The bar (6.8) reaches into both corners, where a pointer lands by itself.
 
 ## D5. Icons
 
-**The theme is Papirus-Dark.** Take an icon by its name from the icon theme of
-the system; never ship one with the app. Folders are blue. For states (7) use
-the theme's panel icons, and draw them in the colour of the state.
+**The theme is Papirus-Dark.** On Linux, take an icon by its name from the icon
+theme of the system. On a system without it, the app brings the icons it uses
+(B11). Folders are blue. For states (7) use the theme's panel icons, and draw
+them in the colour of the state.
 
 | For | Name |
 |---|---|
@@ -94,4 +95,4 @@ the dot (6.11) on its icon.
 - [ ] Everything works from the keyboard. `?` shows the keys, and Escape goes
       back one step.
 - [ ] Sharp at scale 1.25, right at 768 wide, readable while not focused.
-- [ ] Icons come from the theme by name.
+- [ ] On Linux, icons come from the theme by name.

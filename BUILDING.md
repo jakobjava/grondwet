@@ -152,8 +152,18 @@ dependencies go one way:
 ## B11. Licence
 
 Apps are under **MIT or Apache-2.0**, at the user's choice, with both texts in
-the repository. What they ship has to fit: the fonts are under the Open Font
-License; nothing under the GPL is built in or brought along.
+the repository. What they bring along has to fit:
+
+- **Libertinus** is under the Open Font License. Its text comes with the
+  fonts.
+- **Papirus** is under the GPL-3.0. An app that brings icons of it keeps them
+  as SVG in a folder of their own in the repository, with the text of the GPL
+  and a line saying where they are from. The app says so too, where it lists
+  what it is made with.
+- With those icons in it, the finished package is passed on under the GPL-3.0.
+  The app's own code stays under MIT or Apache-2.0. An app that takes the
+  icons from the system has none of this.
+- No code under the GPL is built in.
 
 ## B12. Commits and releases
 
@@ -192,5 +202,5 @@ License; nothing under the GPL is built in or brought along.
 - [ ] Files are plain, described, and written whole or not at all.
 - [ ] Agents have an MCP server, and what they change can be undone.
 - [ ] The README says what the app fetches from the network.
-- [ ] Both licences are there, and nothing it ships goes against them.
+- [ ] Both licences are there, and those of the fonts and icons it brings.
 - [ ] A tag makes the release, on every system, signed where that is needed.

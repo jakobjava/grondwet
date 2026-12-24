@@ -106,13 +106,12 @@ of the text, the others are dim. Five at most, and only words that fit.
 
 ## A8. Icons
 
-- **Words first.** On a phone there is less to find at a glance, and the
-  theme of the desktop isn't there.
-- Where an icon helps: **Material Symbols, Sharp,** weight 400, not filled, in
-  one colour, the text's or dim. They are square like the rest, and free to
-  ship (Apache-2.0). Ship only the ones that are used.
-- Papirus (D5) is never shipped in an app: its licence (GPL-3.0) doesn't go
-  with that of the apps (B11).
+- **The same icons as on the desktop: Papirus-Dark,** by the names in D5, in
+  colour beside things in lists, in one colour for states (7).
+- A phone doesn't have the theme, so the app brings the icons it uses, and
+  only those, as SVG. What goes with that is in B11.
+- The bar at the foot has words (A6): a phone has no labels to say what an
+  icon means.
 - Other apps are shown with their own icon, from the system.
 - **The app's icon:** its own drawing on the board's colour, for the system to
   cut to any shape: all that matters within the middle circle of 66 of its

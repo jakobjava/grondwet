@@ -1,7 +1,7 @@
 # Design
 
 The common law: how every app looks, behaves and speaks, on every device.
-Version 2, 24 December 2026.
+Version 3, 24 December 2026.
 
 - **This document decides.** Where an app differs from it, the app is wrong.
 - **Each kind of device has a chapter of its own:** [DESKTOP](DESKTOP.md),
@@ -331,7 +331,8 @@ right of its name where there is no icon. It goes once it has been looked at.
 
 ## 7. Icons
 
-- An app takes its icons from **one** set, the one its chapter names (D5, A8).
+- **Papirus-Dark, on every device,** and no other set. The chapters say how an
+  app gets them (D5, A8).
 - **In colour** for things in a list: apps, files, actions.
 - **In one colour** for states in a bar or panel: the text's colour, dim,
   yellow or red.
@@ -541,7 +542,7 @@ date. Each chapter has one of its own as well.
       toolkit's own menus, dialogs and tooltips.
 - [ ] The background is solid.
 - [ ] The selection is a raised band, and nothing else.
-- [ ] Icons from one set, beside things in lists.
+- [ ] Icons from Papirus-Dark, beside things in lists.
 
 **Behaviour and words**
 - [ ] With a keyboard everything works from it, with the keys of 9.1.
@@ -551,6 +552,11 @@ date. Each chapter has one of its own as well.
 ## Versions
 
 For this document and its chapters together.
+
+### 3 — 24 December 2026
+
+Papirus-Dark is the icon set on every device, also on a phone, where version 2
+had another. An app may bring the icons with it (B11).
 
 ### 2 — 24 December 2026
 
