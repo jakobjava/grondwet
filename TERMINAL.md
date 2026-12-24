@@ -11,7 +11,7 @@ terminal.
 | | Normal | Hex | Bright | Hex |
 |---|---|---|---|---|
 | 0 / 8 | raised | `#333533` | dim | `#8a8a84` |
-| 1 / 9 | red | `#c9705f` | light red | `#dc8d7d` |
+| 1 / 9 | red | `#d47f6e` | light red | `#dc8d7d` |
 | 2 / 10 | green | `#8fae7e` | light green | `#a8c497` |
 | 3 / 11 | yellow | `#d4b86a` | light yellow | `#e3cc8a` |
 | 4 / 12 | blue | `#7f9fb8` | light blue | `#9bb6cc` |

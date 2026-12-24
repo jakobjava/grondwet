@@ -1,7 +1,7 @@
 # Design
 
 The common law: how every app looks, behaves and speaks, on every device.
-Version 3, 24 December 2026.
+Version 4, 24 December 2026.
 
 - **This document decides.** Where an app differs from it, the app is wrong.
 - **Each kind of device has a chapter of its own:** [DESKTOP](DESKTOP.md),
@@ -52,12 +52,12 @@ These and no others.
 | board | `#262827` | the background of everything | |
 | raised | `#333533` | the selected row, fields, buttons | |
 | rule | `#535551` | hairlines, the empty part of a slider | 2.0 |
-| dim | `#8a8a84` | off, frames, dot leaders, secondary text on the board | 4.3 |
+| dim | `#8a8a84` | off, frames, dot leaders, what nobody has to read | 4.3 |
 | chalk | `#c8c6be` | quieter text on the board | 8.7 |
 | bright | `#e6e4dc` | text on the board | 11.7 |
 | white | `#ffffff` | text over a picture | 14.8 |
-| red | `#c9705f` | error, urgent, failed, removed | 4.2 |
-| yellow | `#d4b86a` | needs a look: warnings, modes, search matches; a switch that is on | 7.7 |
+| red | `#d47f6e` | error, urgent, failed, removed | 5.0 |
+| yellow | `#d4b86a` | needs a look: warnings, search matches; a mode that is on | 7.7 |
 | green | `#8fae7e` | OK, added, can be run | 6.0 |
 | blue | `#7f9fb8` | places: folders, files | 5.3 |
 | teal | `#7fa8a2` | links | 5.7 |
@@ -90,10 +90,10 @@ that way, as chalk at 8 %: the solid colour would be a dark bar there.
 | selected, or under the pointer | a raised band behind it; the text stays as it is |
 | focused, current | semibold |
 | today | a raised band |
-| on | an icon in the text's colour; a switch in yellow |
+| on | in the text's colour, an icon as well as a switch |
 | off | dim |
 | can't be used now | dim |
-| a mode that is on | yellow |
+| a mode that is on | yellow; in an app with several, each may have a colour of its own from 2.1, always with its name |
 | warning | yellow |
 | urgent, failed | red |
 | wants a look | a dot on its icon: yellow when something is done or asks a question, red when it is urgent |
@@ -124,12 +124,14 @@ In a diff: added green, changed yellow, removed red.
 ### 2.5 Paper
 
 A document stays as it is printed: dark on white, also in a dark app. The
-frame round it is the board. What the app draws on the paper uses:
+frame round it is the board. The user's own text is black; what the app draws
+on the paper is in ink and the colours under it.
 
 | Name | Hex | For | Contrast on white |
 |---|---|---|---|
 | paper | `#ffffff` | the page | |
-| ink | `#262827` | text, the caret, the ring round what is picked | 14.8 |
+| black | `#000000` | the user's own text | 21.0 |
+| ink | `#262827` | what the app writes, the caret, the ring round what is picked | 14.8 |
 | paper grey | `#6f6f69` | dates, notes in the margin | 5.1 |
 | paper red | `#b4513f` | removed, wrong | 5.0 |
 | paper yellow | `#8a6d1f` | needs a look | 4.9 |
@@ -290,7 +292,7 @@ after 350 ms, and at once when the pointer goes on to the next thing.
 
 | Control | Looks like |
 |---|---|
-| switch | a square frame of 34 × 18 at the right end of its row, in it a square knob of 12, 3 from the edge. On: the knob right, all in yellow. Off: the knob left, all dim |
+| switch | a square frame of 34 × 18 at the right end of its row, in it a square knob of 12, 3 from the edge. On: the knob right, all in bright. Off: the knob left, all dim |
 | slider | a line 3 thick, rule for the empty part, the text's colour for the full one, a round knob of 14 in the text's colour. In a row of 38, its value above it at the right |
 | one of several | a row for each; a dot of 8 at the right of the one chosen |
 | progress | a line 1 thick in rule, over it one of 2 in the text's colour; the numbers at the right in small |
@@ -312,7 +314,8 @@ hairline. No boxes round what is in it.
 - 22 between two things, 7 between an icon and its number.
 - A state is an icon, with a number only where that is what one looks for.
 - An app has one bar at most. In an app with modes it names the mode at the
-  left, in small capitals: normal in the text's colour, any other in yellow.
+  left, in small capitals: normal in the text's colour, any other in yellow or
+  in a colour of its own (2.3).
 
 ### 6.9 Table
 
@@ -471,7 +474,7 @@ and nowhere else. In CSS; the same in any other language:
   --chalk: #c8c6be;
   --bright: #e6e4dc;
   --white: #ffffff;
-  --red: #c9705f;
+  --red: #d47f6e;
   --yellow: #d4b86a;
   --green: #8fae7e;
   --blue: #7f9fb8;
@@ -479,6 +482,7 @@ and nowhere else. In CSS; the same in any other language:
   --pink: #b08aa8;
 
   --paper: #ffffff;
+  --black: #000000;
   --ink: #262827;
   --paper-grey: #6f6f69;
   --paper-red: #b4513f;
@@ -552,6 +556,18 @@ date. Each chapter has one of its own as well.
 ## Versions
 
 For this document and its chapters together.
+
+### 4 — 24 December 2026
+
+Colours, after holding a first app against them:
+
+| | Before | Now |
+|---|---|---|
+| dim | also for secondary text | only for what nobody has to read |
+| red | `#c9705f` | `#d47f6e`, light enough to read as text |
+| a switch that is on | yellow | bright |
+| modes | all yellow | in an app with several, each may have its own colour |
+| the user's own text on paper | ink | black, as it is printed |
 
 ### 3 — 24 December 2026
 
